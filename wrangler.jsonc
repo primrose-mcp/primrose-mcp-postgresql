@@ -1,0 +1,57 @@
+{
+  // ==========================================================================
+  // PostgreSQL MCP Server - Wrangler Configuration
+  // ==========================================================================
+  //
+  // MULTI-TENANT ARCHITECTURE:
+  // This server supports multiple tenants. PostgreSQL connection strings are
+  // passed via request headers, NOT stored as wrangler secrets. This allows
+  // a single deployment to serve multiple customers.
+  //
+  // ==========================================================================
+
+  "name": "primrose-mcp-postgresql",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ==========================================================================
+  // Environment Variables (server-wide configuration, not per-tenant)
+  // ==========================================================================
+  "vars": {
+    "CHARACTER_LIMIT": "50000",
+    "DEFAULT_PAGE_SIZE": "100",
+    "MAX_PAGE_SIZE": "1000",
+    "QUERY_TIMEOUT_MS": "30000"
+  },
+
+  // ==========================================================================
+  // Multi-Tenant Authentication (via Request Headers)
+  // ==========================================================================
+  //
+  // Tenant credentials are passed via HTTP headers on each request:
+  //
+  // Required:
+  //   X-Postgres-Connection-String: Full PostgreSQL connection string
+  //     Example: postgresql://user:password@host:5432/database?sslmode=require
+  //
+  // OR individual components:
+  //   X-Postgres-Host: Database host
+  //   X-Postgres-Port: Database port (default: 5432)
+  //   X-Postgres-Database: Database name
+  //   X-Postgres-User: Database user
+  //   X-Postgres-Password: Database password
+  //   X-Postgres-SSL: Enable SSL (true/false)
+
+  // ==========================================================================
+  // Development
+  // ==========================================================================
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
